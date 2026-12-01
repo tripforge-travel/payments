@@ -1,0 +1,33 @@
+# payments: perf environment.
+image:
+  repository: __ECR_REGISTRY__/tripforge/payments
+  tag: 0.1.0-0000000
+
+replicas: 2
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    memory: 1Gi
+
+env:
+  # the payment provider: in perf, provider-sim served by this deployment under /sim
+  PROVIDER_URL: http://localhost:8080/sim
+  # the perf RDS PostgreSQL endpoint (set by the platform team)
+  DB_HOST: __RDS_ENDPOINT__
+  DB_NAME: payments_perf
+
+secrets:
+  - { env: DB_USERNAME, key: tripforge/perf/payments/db, property: username }
+  - { env: DB_PASSWORD, key: tripforge/perf/payments/db, property: password }
+  - { env: PROVIDER_API_KEY, key: tripforge/perf/payments/provider, property: api-key }
+
+config:
+  provider-sim:
+    enabled: true
+    decline-rate: 0.05
+    slow-rate: 0.02
+    slow-delay: 3s
+    latency: 20ms
