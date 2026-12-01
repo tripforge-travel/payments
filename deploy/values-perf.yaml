@@ -13,7 +13,7 @@ env:
   # the payment provider: in perf, provider-sim served by this deployment under /sim
   PROVIDER_URL: http://localhost:8080/sim
   # the perf RDS PostgreSQL endpoint (set by the platform team)
-  DB_HOST: __RDS_ENDPOINT__
+  DB_HOST: assay-perf.cbgo4msoq86y.us-east-2.rds.amazonaws.com
   DB_NAME: payments_perf
 secrets:
   - {env: DB_USERNAME, key: tripforge/perf/payments/db, property: username}
