@@ -1,7 +1,7 @@
 # payments: perf environment.
 image:
   repository: __ECR_REGISTRY__/tripforge/payments
-  tag: 0.1.0-5ecee0c
+  tag: 0.1.0-09978bd
 replicas: 2
 resources:
   requests:
